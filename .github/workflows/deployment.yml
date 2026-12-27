@@ -1,15 +1,25 @@
-name: Pushing to Vercel
-on: 
-  push:
-    branches:
-      - main
+name: first Workflow
+on: push
 jobs:
-  build and deploy:
+  first-job:
     runs-on: ubuntu-latest
     steps:
-      - name: checkout repository
-        uses: actions/checkout@v3
-      - name: install vercel cli 
-        run: npm install --global vercel
-      - name: Deploy to vercel
-        run: vercel --prod --yes --token ${{ secrets.VERCEL_TOKEN }}
+      - name: "checkout"
+        uses: actions/checkout@v4
+      - name: "setup node"
+        uses: actions/setup-node@v3
+        with:
+          node-version: "18"
+          cache: "npm"
+
+      - name: install dependencies
+        run: npm install
+
+      - name: "make react build"
+        run: npm run build
+  deploy-vercel:
+    needs: first-job
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Deploy to Vercel"
+        run: vercel deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}

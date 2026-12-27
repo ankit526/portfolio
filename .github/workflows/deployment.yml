@@ -4,11 +4,12 @@ on:
     branches:
       - main
 jobs:
-  runs-on: ubuntu-latest
-  steps:
-    - name: checkout repository
-      uses: actions/checkout@v3
-    - name: install vercel cli 
-      run: npm install --global vercel
-    - name: Deploy to vercel
-      run: vercel --prod --yes --token ${{ secrets.VERCEL_TOKEN }}
+  build and deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v3
+      - name: install vercel cli 
+        run: npm install --global vercel
+      - name: Deploy to vercel
+        run: vercel --prod --yes --token ${{ secrets.VERCEL_TOKEN }}

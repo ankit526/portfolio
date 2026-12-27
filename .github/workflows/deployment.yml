@@ -1,5 +1,11 @@
 name: first Workflow
 on: push
+
+env:
+  NEXT_PUBLIC_GOOGLE_MEASUREMENT_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_MEASUREMENT_ID }}
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
 jobs:
   first-job:
     runs-on: ubuntu-latest
@@ -7,13 +13,13 @@ jobs:
       - name: "checkout"
         uses: actions/checkout@v4
       - name: "setup node"
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: "18"
+          node-version: "20"
           cache: "npm"
 
       - name: install dependencies
-        run: npm install
+        run: npm ci
 
       - name: "make react build"
         run: npm run build
@@ -21,5 +27,9 @@ jobs:
     needs: first-job
     runs-on: ubuntu-latest
     steps:
+      - name: "checkout"
+        uses: actions/checkout@v4
+      - name: "Install Vercel CLI"
+        run: npm install -g vercel@latest
       - name: "Deploy to Vercel"
         run: vercel deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}

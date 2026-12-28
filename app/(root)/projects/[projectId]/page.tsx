@@ -27,7 +27,7 @@ export default function Project({ params }: ProjectPageProps) {
   }
 
   return (
-    <article className="container relative max-w-3xl py-6 lg:py-10">
+    <article className="relative max-w-4xl mx-auto pt-32 pb-24 px-6 md:px-12">
       <Link
         href="/projects"
         className={cn(
@@ -93,7 +93,7 @@ export default function Project({ params }: ProjectPageProps) {
         alt={project.companyName}
         width={720}
         height={405}
-        className="my-8 rounded-md border bg-muted transition-colors"
+        className="my-8 rounded-2xl border border-white/10 bg-card transition-colors"
         priority
       />
 
@@ -133,7 +133,7 @@ export default function Project({ params }: ProjectPageProps) {
                   alt={img}
                   width={720}
                   height={405}
-                  className="my-4 rounded-md border bg-muted transition-colors"
+                  className="my-4 rounded-2xl border border-white/10 bg-card transition-colors"
                   priority
                 />
               ))}

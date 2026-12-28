@@ -1,28 +1,24 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
 import { AnimatedSection } from "@/components/common/animated-section";
-import { Icons } from "@/components/common/icons";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "@/components/minhaz/ui";
 import { ExperienceInterface } from "@/config/experience";
 
-// Helper function to extract year from date
-const getYearFromDate = (date: Date): string => {
-  return new Date(date).getFullYear().toString();
-};
+const formatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  year: "numeric",
+});
 
-// Helper function to get duration text
 const getDurationText = (
   startDate: Date,
   endDate: Date | "Present"
 ): string => {
-  const startYear = getYearFromDate(startDate);
-  const endYear =
-    typeof endDate === "string" ? "Present" : getYearFromDate(endDate);
-  return `${startYear} - ${endYear}`;
+  const start = formatter.format(startDate);
+  const end = endDate === "Present" ? "Present" : formatter.format(endDate);
+  return `${start} — ${end}`;
 };
 
 interface TimelineProps {
@@ -30,7 +26,6 @@ interface TimelineProps {
 }
 
 const Timeline: React.FC<TimelineProps> = ({ experiences }) => {
-  // Sort experiences by date (most recent first)
   const sortedExperiences = [...experiences].sort((a, b) => {
     const dateA = a.endDate === "Present" ? new Date() : a.endDate;
     const dateB = b.endDate === "Present" ? new Date() : b.endDate;
@@ -38,74 +33,55 @@ const Timeline: React.FC<TimelineProps> = ({ experiences }) => {
   });
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-12">
       {sortedExperiences.map((experience, index) => (
         <AnimatedSection
           key={experience.id}
           delay={0.1 * (index + 1)}
           direction="up"
         >
-          <div className="w-full p-4 sm:p-6 bg-background border border-border rounded-lg transition-all duration-300">
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-              <div className="flex items-start gap-4 flex-1 min-w-0">
-                {experience.logo && (
-                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg border-2 border-border overflow-hidden bg-white flex-shrink-0">
-                    <Image
-                      src={experience.logo}
-                      alt={experience.company}
-                      width={64}
-                      height={64}
-                      className="w-full h-full object-contain p-2"
-                    />
-                  </div>
-                )}
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                    <h3 className="text-lg sm:text-xl font-bold text-foreground">
-                      {experience.position}
-                    </h3>
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-primary/10 text-primary border border-primary/20 w-fit">
-                      {getDurationText(
-                        experience.startDate,
-                        experience.endDate
-                      )}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-sm font-medium text-muted-foreground">
-                      {experience.company}
-                    </span>
-                    {experience.companyUrl && (
-                      <a
-                        href={experience.companyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-foreground transition-colors"
-                      >
-                        <Icons.externalLink className="w-4 h-4" />
-                      </a>
-                    )}
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    {experience.location}
-                  </p>
-                  <p className="text-sm text-muted-foreground line-clamp-2">
-                    {experience.description[0]}
-                  </p>
-                </div>
+          <div className="group relative pl-8 border-l border-border">
+            <div className="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-white scale-0 group-hover:scale-100 transition-transform" />
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4 gap-2">
+              <div>
+                <h3 className="text-2xl font-bold text-white">
+                  {experience.position}
+                </h3>
+                <p className="text-muted font-mono text-sm">
+                  {experience.company}
+                </p>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
-                className="rounded-lg w-full sm:w-auto"
-                asChild
-              >
-                <Link href={`/experience/${experience.id}`}>
-                  View Details
-                  <Icons.chevronRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
+              <span className="text-xs font-mono text-muted uppercase tracking-widest shrink-0">
+                {getDurationText(experience.startDate, experience.endDate)}
+              </span>
             </div>
+            <ul className="space-y-3 mb-6">
+              {experience.description.map((bullet, bulletIndex) => (
+                <li
+                  key={bulletIndex}
+                  className="text-muted leading-relaxed flex gap-3"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-white/50 mt-2 flex-shrink-0" />
+                  {bullet}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-2 mb-6">
+              {experience.skills.slice(0, 8).map((skill, skillIndex) => (
+                <span
+                  key={skillIndex}
+                  className="text-[10px] font-mono text-muted uppercase tracking-widest px-2.5 py-1 bg-white/5 border border-white/5 rounded-full"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+            <Link
+              href={`/experience/${experience.id}`}
+              className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-white hover:text-neutral-300 transition-colors"
+            >
+              View Details <ArrowUpRight size={14} />
+            </Link>
           </div>
         </AnimatedSection>
       ))}

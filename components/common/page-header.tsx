@@ -1,20 +1,21 @@
-interface PageHeaderProps {
+export default function PageHeader({
+  title,
+  description,
+}: {
   title: string;
   description: string;
-}
-
-export default function PageHeader({ title, description }: PageHeaderProps) {
+}) {
   return (
-    <>
-      <div className="flex flex-col mt-5 items-start gap-4 md:flex-row md:justify-between md:gap-8">
-        <div className="flex-1 space-y-4">
-          <h1 className="inline-block font-heading text-4xl tracking-tight lg:text-5xl capitalize ">
-            {title}
-          </h1>
-          <p className="text-lg text-muted-foreground">{description}</p>
-        </div>
-      </div>
-      <hr className="my-6" />
-    </>
+    <div className="mb-12">
+      <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-muted mb-4">
+        Portfolio / {title}
+      </p>
+      <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tighter uppercase leading-[0.9]">
+        {title}
+      </h1>
+      <p className="mt-5 text-muted font-mono text-sm max-w-2xl">
+        {description}
+      </p>
+    </div>
   );
 }

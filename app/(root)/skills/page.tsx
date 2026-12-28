@@ -17,11 +17,15 @@ export default function SkillsPage() {
       description={pagesConfig.skills.description}
     >
       <SkillsCard skills={skills} />
-      <div className="mt-10 space-y-4">
-        <h2 className="font-heading text-2xl leading-tight sm:text-3xl">Currently Learning</h2>
-        <p className="text-muted-foreground">
-          Technologies I am actively exploring through personal learning and projects.
-        </p>
+      <div className="mt-20 pt-16 border-t border-border space-y-8">
+        <div>
+          <h2 className="text-4xl font-bold tracking-tighter uppercase">
+            Currently Learning
+          </h2>
+          <p className="mt-4 text-muted font-mono text-sm">
+            Technologies I am actively exploring through personal learning and projects.
+          </p>
+        </div>
         <SkillsCard skills={currentlyLearning} />
       </div>
     </PageContainer>

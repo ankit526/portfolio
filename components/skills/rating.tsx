@@ -24,7 +24,7 @@ export default function Rating({ stars }: ratingProps) {
           </svg>
         ) : (
           <svg
-            className="w-4 h-4 text-muted"
+            className="w-4 h-4 text-neutral-700"
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             fill="currentColor"

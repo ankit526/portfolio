@@ -1,4 +1,5 @@
 import React from "react";
+
 import { ClientPageWrapper } from "./client-page-wrapper";
 import PageHeader from "./page-header";
 
@@ -15,9 +16,9 @@ export default function PageContainer({
 }: PageContainerProps) {
   return (
     <ClientPageWrapper>
-      <div>
+      <div className="pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto border-t border-border">
         <PageHeader title={title} description={description} />
-        <div className="">{children}</div>
+        <div>{children}</div>
       </div>
     </ClientPageWrapper>
   );

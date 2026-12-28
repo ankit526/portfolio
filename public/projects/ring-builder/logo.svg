@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="405" viewBox="0 0 720 405">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="405" fill="url(#g)"/>
+  <circle cx="360" cy="165" r="70" fill="none" stroke="#96f2d7" stroke-width="10"/>
+  <polygon points="360,125 387,155 377,205 343,205 333,155" fill="#96f2d7" opacity="0.85"/>
+  <text x="360" y="290" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="700">Shopify Ring Builder</text>
+  <text x="360" y="330" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="18">Custom Shopify App</text>
+</svg>

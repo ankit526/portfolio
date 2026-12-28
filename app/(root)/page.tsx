@@ -19,11 +19,11 @@ import { featuredProjects } from "@/config/projects";
 import { siteConfig } from "@/config/site";
 import { featuredSkills } from "@/config/skills";
 import { cn } from "@/lib/utils";
-import profileImg from "@/public/profile-img.jpg";
+import profileImg from "@/public/profile-img.png";
 
 export const metadata: Metadata = {
-  title: `${pagesConfig.home.metadata.title} | Modern Next.js Developer Portfolio Template`,
-  description: `${pagesConfig.home.metadata.description} This open-source Next.js portfolio template is customizable to showcase your skills and projects.`,
+  title: `${pagesConfig.home.metadata.title} | Shopify | MERN Stack | Backend Engineering`,
+  description: siteConfig.description,
   alternates: {
     canonical: siteConfig.url,
   },
@@ -99,9 +99,19 @@ export default function IndexPage() {
           >
             Full Stack Developer
           </AnimatedText>
+          <AnimatedText
+            as="p"
+            delay={0.45}
+            className="text-sm sm:text-base text-muted-foreground"
+          >
+            Shopify | MERN Stack | Backend Engineering
+          </AnimatedText>
           <div className="mt-4 max-w-[42rem] text-center">
             <p className="leading-normal text-muted-foreground text-sm sm:text-base">
-              I’m a Full Stack Developer passionate about crafting responsive, user-friendly digital solutions. Experienced in building and integrating systems that drive efficiency and enhance user engagement.
+              Building scalable web applications, custom Shopify solutions and ecommerce platforms.
+            </p>
+            <p className="mt-3 leading-normal text-muted-foreground text-sm sm:text-base">
+              3+ years experience · 20+ projects · 10+ Shopify apps · 3+ Shopify themes
             </p>
           </div>
 

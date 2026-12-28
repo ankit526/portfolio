@@ -25,7 +25,7 @@ export const siteConfig = {
     "Node.js Developer",
     "React Developer",
     "Next.js Developer",
-    "Laravel Developer",
+    "Node.js Developer",
     "PHP Developer",
     "Golang Developer",
     "MongoDB",

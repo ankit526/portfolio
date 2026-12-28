@@ -113,6 +113,9 @@ export default function IndexPage() {
             <p className="mt-3 leading-normal text-muted-foreground text-sm sm:text-base">
               3+ years experience · 20+ projects · 10+ Shopify apps · 3+ Shopify themes
             </p>
+            <p className="mt-2 text-sm sm:text-base font-medium text-foreground">
+              Currently looking for a job change.
+            </p>
           </div>
 
           <div className="flex flex-col mt-10 items-center justify-center sm:flex-row sm:space-x-4 gap-3">

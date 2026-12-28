@@ -16,20 +16,6 @@ export const skillsUnsorted: skillsInterface[] = [
     icon: Icons.golang,
   },
   {
-    name: "Shopify",
-    description:
-      "Building custom Shopify apps, themes, and ecommerce experiences for scalable online stores.",
-    rating: 5,
-    icon: Icons.shopify,
-  },
-  {
-    name: "React.js",
-    description:
-      "Component-driven library for building fast, interactive user interfaces and SPAs.",
-    rating: 5,
-    icon: Icons.react,
-  },
-  {
     name: "Next.js",
     description:
       "Full-stack React framework for server-rendered, statically generated, and API-driven web apps.",
@@ -37,11 +23,25 @@ export const skillsUnsorted: skillsInterface[] = [
     icon: Icons.nextjs,
   },
   {
+    name: "Shopify",
+    description:
+      "Building custom Shopify apps, themes, and ecommerce experiences for scalable online stores.",
+    rating: 5,
+    icon: Icons.shopify,
+  },
+  {
     name: "Node.js",
     description:
       "Run JavaScript on the server to build scalable and high-performance applications.",
     rating: 5,
     icon: Icons.nodejs,
+  },
+  {
+    name: "React.js",
+    description:
+      "Component-driven library for building fast, interactive user interfaces and SPAs.",
+    rating: 5,
+    icon: Icons.react,
   },
   {
     name: "TypeScript",
@@ -70,13 +70,6 @@ export const skillsUnsorted: skillsInterface[] = [
       "Server-side scripting language powering dynamic web applications and CMS platforms.",
     rating: 4,
     icon: Icons.php,
-  },
-  {
-    name: "PHP Laravel",
-    description:
-      "Elegant PHP framework for building robust, secure, and scalable web applications.",
-    rating: 4,
-    icon: Icons.laravel,
   },
   {
     name: "Express.js",

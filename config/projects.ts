@@ -36,12 +36,15 @@ export const Projects: ProjectInterface[] = [
     shortDescription:
       "Custom Shopify app for ring configuration and product customization with theme-level integration, multi-theme appearance options, and dynamic UI and color configuration.",
     techStack: [
+      "Golang",
+      "Next.js",
       "Shopify",
       "Shopify App Development",
       "Shopify API",
       "Shopify Theme Extensions",
       "Shopify App Embeds",
       "Liquid",
+      "Node.js",
       "JavaScript",
       "REST API Development",
     ],
@@ -56,6 +59,7 @@ export const Projects: ProjectInterface[] = [
       ],
       bullets: [
         "Developed custom ring configuration and product customization workflows.",
+        "Built backend services in Golang with a Next.js-based app interface.",
         "Integrated the app into storefront themes with multi-theme appearance customization.",
         "Built dynamic UI and color configuration controls for merchants.",
         "Used Shopify theme extensions and app embeds for seamless theme-level integration.",
@@ -97,14 +101,14 @@ export const Projects: ProjectInterface[] = [
   },
   {
     id: "price-automation",
-    companyName: "Price Automation – Luxury Resale Platform",
+    companyName: "Price Automation - Luxury Resale Platform",
     type: "Professional",
     category: ["Web Dev", "Automation", "Full Stack", "E-commerce"],
     shortDescription:
       "Full-stack consignment platform with customer offers and acceptance workflows, inventory management, and automated email notifications for a luxury resale business.",
     websiteLink: "https://signofthetimeslondon.com/",
     techStack: [
-      "Laravel",
+      "Node.js",
       "PHP",
       "MySQL",
       "JavaScript",
@@ -125,7 +129,7 @@ export const Projects: ProjectInterface[] = [
         "Implemented consignment management and customer offer/acceptance workflows.",
         "Built inventory management and product intake processes.",
         "Integrated automated email notifications using Amazon SES.",
-        "Developed the backend and database with Laravel, PHP, and MySQL.",
+        "Developed the backend and database with Node.js, PHP, and MySQL.",
       ],
     },
   },
@@ -169,7 +173,7 @@ export const Projects: ProjectInterface[] = [
       "Backend and ecommerce system for managing inventory across multiple sales channels with real-time data synchronization and workflow integration.",
     techStack: [
       "Node.js",
-      "Laravel",
+      "Node.js",
       "MySQL",
       "REST APIs",
       "Cron Jobs",
@@ -192,37 +196,6 @@ export const Projects: ProjectInterface[] = [
     },
   },
   {
-    id: "cartedo-edtech",
-    companyName: "Cartedo – EdTech Platform",
-    type: "Professional",
-    category: ["Web Development", "Full Stack", "Frontend", "Backend"],
-    shortDescription:
-      "Full-stack online learning platform delivering educational application features and interactive learning workflows.",
-    techStack: [
-      "React",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "REST APIs",
-      "Tailwind CSS",
-    ],
-    startDate: new Date("2022-01-01"),
-    endDate: new Date("2022-12-31"),
-    companyLogoImg: "/projects/cartedo/logo.svg",
-    pagesInfoArr: [],
-    descriptionDetails: {
-      paragraphs: [
-        "Contributed to full-stack development of Cartedo, an online learning platform featuring educational tools and interactive learner experiences.",
-        "Worked across frontend interfaces and backend services to support course content, user interactions, and platform workflows.",
-      ],
-      bullets: [
-        "Built responsive frontend interfaces for an online learning experience.",
-        "Developed backend APIs and data models supporting educational features.",
-        "Collaborated on full-stack features from concept to deployment.",
-      ],
-    },
-  },
-  {
     id: "sott",
     companyName: "London E-Commerse Co.",
     type: "Professional",
@@ -236,8 +209,6 @@ export const Projects: ProjectInterface[] = [
       "AJAX",
       "Tailwind CSS",
       "GraphQL",
-      "Laravel",
-      "Liquid",
     ],
     startDate: new Date("2021-07-01"),
     endDate: new Date("2022-07-01"),
@@ -339,7 +310,7 @@ export const Projects: ProjectInterface[] = [
       "Developed multiple applications enabling clients to sell products on platforms like John Lewis, BrandAlley, Next Brand, with seamless inventory synchronization.",
     techStack: [
       "Node.js",
-      "Laravel",
+      "Node.js",
       "MySQL",
       "REST APIs",
       "JavaScript",
@@ -362,7 +333,7 @@ export const Projects: ProjectInterface[] = [
         "Ensured real-time inventory synchronization and price updates to prevent overselling and maintain consistent availability across all channels.",
       ],
       bullets: [
-        "Developed platform-specific integrations using Node.js and Laravel for seamless product listing and order management.",
+        "Developed platform-specific integrations using Node.js for seamless product listing and order management.",
         "Implemented automated stock and price synchronization using cron jobs and RESTful APIs.",
         "Enabled centralized inventory control to provide clients with a unified dashboard for managing products across multiple platforms.",
         "Enhanced data accuracy and operational efficiency by reducing manual updates and errors.",

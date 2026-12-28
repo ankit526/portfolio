@@ -86,7 +86,8 @@ export type ValidSkills =
   | "React(Remix)"
   | "WebSocket"
   | "Shopify API"
-  | "Framer Motion";
+  | "Framer Motion"
+  | "Golang";
 
 export type ValidCategory =
   | "Full Stack"

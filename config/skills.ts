@@ -119,6 +119,13 @@ export const skillsUnsorted: skillsInterface[] =[
       "Progressive Node.js framework for building efficient, scalable server-side apps.",
     rating: 3,
     icon: Icons.nestjs,
+  },
+  {
+    name: "Golang",
+    description:
+      "Compiled language known for simplicity, concurrency, and high-performance backend services.",
+    rating: 4,
+    icon: Icons.golang,
   }
 ];
 
